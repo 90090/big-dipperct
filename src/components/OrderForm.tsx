@@ -52,10 +52,11 @@ interface UfoItem {
   cookie: 'chocolate_wafer' | 'chocolate_chip';
   sprinkles: 'yes' | 'no';
   quantity: number;
+  dateNeeded: string;
 }
  
-type OrderItem =  CakeItem | PieItem | IceCreamItem | UfoItem;
-
+type OrderItem =   CakeItem |PieItem | IceCreamItem | UfoItem;
+//CakeItem |
 interface ContactInfo {
   firstName: string;
   lastName: string;
@@ -116,10 +117,10 @@ const newCake = (): CakeItem => ({
 });
 const newPie  = (): PieItem      => ({ type: 'pie',      crust: 'graham', pieFlavor: '', dateNeeded: '', quantity: 1 });
 const newIce  = (): IceCreamItem => ({ type: 'icecream', flavor: '', size: 'pint', quantity: 1 });
-const newUfo  = (): UfoItem      => ({ type: 'ufo',      ufoFlavor: 'swirl', cookie: 'chocolate_wafer', sprinkles: 'no', quantity: 1 });
+const newUfo  = (): UfoItem      => ({ type: 'ufo',      ufoFlavor: 'swirl', cookie: 'chocolate_wafer', sprinkles: 'no', dateNeeded: '', quantity: 1 });
  
-const factories: Record<ProductType, () => OrderItem> = {  cake: newCake, pie: newPie, icecream: newIce, ufo: newUfo };
- 
+const factories: Record<ProductType, () => OrderItem> = {cake: newCake,pie: newPie, icecream: newIce, ufo: newUfo };
+ //cake: newCake,
 function buildSummary(items: OrderItem[]): string {
   return items.map((item, i) => {
     const n = i + 1;
@@ -155,7 +156,8 @@ function buildSummary(items: OrderItem[]): string {
       `Item ${n} — UFO x${item.quantity}\n` +
       `  Flavor: ${item.ufoFlavor}\n` +
       `  Cookie: ${item.cookie === 'chocolate_wafer' ? 'Chocolate Wafer' : 'Chocolate Chip Cookie'}\n` +
-      `  Rainbow Sprinkles: ${item.sprinkles}`
+      `  Rainbow Sprinkles: ${item.sprinkles}` +
+      `  Date Needed: ${item.dateNeeded}`
     );
     return '';
   }).join('\n\n');
@@ -454,6 +456,11 @@ function UfoCard({ item, onChange }: { item: UfoItem; onChange: (p: Partial<UfoI
       <div>
         <label className="form-label">Rainbow Sprinkles?</label>
         <YesNo value={item.sprinkles} onChange={v => onChange({ sprinkles: v })} />
+      </div>
+      <div>
+        <label className="form-label">Date Needed * <span className="normal-case font-normal text-chocolate/40">(minimum 72 hours from today)</span></label>
+        <input type="date" required value={item.dateNeeded} min={minDate(MIN_HOURS_CUSTOM)}
+          onChange={e => onChange({ dateNeeded: e.target.value })} className="form-input" />
       </div>
       <QuantityInput value={item.quantity} onChange={v => onChange({ quantity: v })} />
     </div>

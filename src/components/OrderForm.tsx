@@ -459,6 +459,7 @@ function UfoCard({ item, onChange }: { item: UfoItem; onChange: (p: Partial<UfoI
     </div>
   );
 }
+
  
 // ─────────────────────────────────────────────────────────────
 //  MAIN COMPONENT

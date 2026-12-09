@@ -22,7 +22,7 @@ const microcreamery: CustomerConfig = {
         'Coffee Caramel Espresso', 'Cookie Dough', 'Cookie Monster', 'Double Oreo', 'Eggnog',
         'GingerBread w/ Cookies', 'Graham Jam', 'Green Mint Chip', 'Gulab Jamun', 'Key Lime',
         'Mango', 'Mississippi Mud', 'Mocha Fudge Swirl', 'Monkey Business', 'Moosetracks',
-        'Orange Pineapple', 'PB Brownie', 'Peppermint Stick', 'Pumpkin Cheesecake', 'Rocky Road',
+        'Orange Pineapple', 'PB Brownie', 'Peppermint Stick', 'Pumpkin Cheesecake', 'Razzy Oreo', 'Rocky Road',
         'Smores', 'Strawberry Cheesecake', 'Swamp', 'Sweet Cream', 'Vanilla',
       ],
     },

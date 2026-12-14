@@ -537,7 +537,7 @@ export default function OrderForm() {
  
   // ── Form ───────────────────────────────────────────────
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-8">
+    <form id="order-form" onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-8">
  
       {/* 1. Contact */}
       <div className="bg-white rounded-3xl p-8 shadow-sm border border-cream-200">

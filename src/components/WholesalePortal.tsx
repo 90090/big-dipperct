@@ -123,7 +123,7 @@ function WholesaleOrderForm({ customer }: { customer: CustomerConfig }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
+    <form id="wholesale-form" onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
 
       {/* Header */}
       <div className="bg-chocolate text-white rounded-2xl px-6 py-4 flex items-center gap-4">
@@ -333,7 +333,7 @@ function AuthScreen({ onAuth }: { onAuth: (customer: CustomerConfig) => void }) 
           Authorized partners only. Enter your account password to access your order form.
         </p>
 
-        <form onSubmit={handleAuth} className="space-y-4 text-left">
+        <form id="wholesale-login" onSubmit={handleAuth} className="space-y-4 text-left">
           <div>
             <label className="form-label">Account Password</label>
             <div className="relative">
